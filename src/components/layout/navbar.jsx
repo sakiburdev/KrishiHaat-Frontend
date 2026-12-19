@@ -1,0 +1,253 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { LayoutDashboard, LogOut, Menu, User as UserIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Logo } from "@/components/shared/logo";
+import { RoleBadge } from "@/components/shared/role-badge";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { useAuth } from "@/components/providers/auth-provider";
+import { PUBLIC_LINKS, dashboardPath } from "@/lib/constants";
+import { initials } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+function NavLinks({ pathname, vertical, onNavigate }) {
+  return (
+    <nav
+      className={cn("flex gap-1", vertical ? "flex-col" : "items-center")}
+      aria-label="Main"
+    >
+      {PUBLIC_LINKS.map((link) => {
+        const active =
+          link.href === "/"
+            ? pathname === "/"
+            : pathname === link.href || pathname.startsWith(`${link.href}/`);
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={onNavigate}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              active
+                ? "bg-accent text-accent-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function UserMenu({ user, onLogout }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="Open account menu"
+          className="rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Avatar className="size-9 border">
+            <AvatarImage src={user.image || undefined} alt={user.name} />
+            <AvatarFallback className="bg-accent text-sm font-semibold">
+              {initials(user.name)}
+            </AvatarFallback>
+          </Avatar>
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuLabel className="space-y-1.5 font-normal">
+          <p className="truncate text-sm font-semibold">{user.name}</p>
+          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+          <RoleBadge role={user.role} />
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href={dashboardPath(user.role)}>
+            <LayoutDashboard className="size-4" /> Dashboard
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/dashboard/profile">
+            <UserIcon className="size-4" /> My profile
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          onSelect={onLogout}
+          className="text-destructive focus:text-destructive"
+        >
+          <LogOut className="size-4" /> Logout
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+
+  const handleLogout = async () => {
+    setOpen(false);
+    router.push("/");
+    await logout();
+    toast.success("You have been logged out.");
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        <Logo />
+
+        <div className="hidden lg:block">
+          <NavLinks pathname={pathname} />
+        </div>
+
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
+
+          <div className="hidden items-center gap-2 lg:flex">
+            {loading ? (
+              <Skeleton className="size-9 rounded-full" />
+            ) : user ? (
+              <UserMenu user={user} onLogout={handleLogout} />
+            ) : (
+              <>
+                <Button asChild variant="ghost">
+                  <Link href="/login">Login</Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/register">Register</Link>
+                </Button>
+              </>
+            )}
+          </div>
+
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-[88%] max-w-sm overflow-y-auto"
+            >
+              <SheetHeader>
+                <SheetTitle>
+                  <Logo />
+                </SheetTitle>
+                <SheetDescription className="sr-only">
+                  Site navigation
+                </SheetDescription>
+              </SheetHeader>
+
+              <div className="space-y-6 px-4 pb-6">
+                <NavLinks
+                  pathname={pathname}
+                  vertical
+                  onNavigate={() => setOpen(false)}
+                />
+
+                <div className="border-t pt-6">
+                  {loading ? (
+                    <Skeleton className="h-10 w-full" />
+                  ) : user ? (
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="size-10 border">
+                          <AvatarImage
+                            src={user.image || undefined}
+                            alt={user.name}
+                          />
+                          <AvatarFallback className="bg-accent font-semibold">
+                            {initials(user.name)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold">
+                            {user.name}
+                          </p>
+                          <RoleBadge role={user.role} className="mt-1" />
+                        </div>
+                      </div>
+                      <div className="grid gap-2">
+                        <Button
+                          asChild
+                          variant="outline"
+                          onClick={() => setOpen(false)}
+                        >
+                          <Link href={dashboardPath(user.role)}>Dashboard</Link>
+                        </Button>
+                        <Button
+                          asChild
+                          variant="outline"
+                          onClick={() => setOpen(false)}
+                        >
+                          <Link href="/dashboard/profile">My profile</Link>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          className="text-destructive"
+                          onClick={handleLogout}
+                        >
+                          Logout
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid gap-2">
+                      <Button
+                        asChild
+                        variant="outline"
+                        onClick={() => setOpen(false)}
+                      >
+                        <Link href="/login">Login</Link>
+                      </Button>
+                      <Button asChild onClick={() => setOpen(false)}>
+                        <Link href="/register">Register</Link>
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
