@@ -68,13 +68,7 @@ function UserMenu({ user, onLogout }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Open account menu"
-        nativeButton
-        render={
-          <button
-            type="button"
-            className="inline-flex rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          />
-        }
+        className="inline-flex rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <Avatar className="size-9 border">
           <AvatarImage src={user.image || undefined} alt={user.name} />
