@@ -1,7 +1,12 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams, usePathname, useRouter } from "next/navigation";
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import {
   ArrowLeft,
   CalendarDays,
@@ -114,7 +119,9 @@ function OrderPanel({ batch, onRefresh }) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
+  const autoOpenedRef = useRef(false);
 
   let blocker = null;
   if (batch.status !== "open")
@@ -123,6 +130,25 @@ function OrderPanel({ batch, onRefresh }) {
     blocker = "Sold out. All kilograms are already pre-ordered.";
   else if (daysUntil(batch.harvestDate) < 0)
     blocker = "The harvest date has passed, so orders are closed.";
+
+  const canOrder = Boolean(user) && user.role === "user" && !blocker;
+  const orderRequested = searchParams.get("order") === "1";
+
+  // After login we come back with ?order=1: open the order form once, then
+  // remove the temporary query parameter so refreshing does not re-open it.
+  useEffect(() => {
+    if (loading || !orderRequested) return;
+
+    if (canOrder && !autoOpenedRef.current) {
+      autoOpenedRef.current = true;
+      setOpen(true);
+    }
+
+    const next = new URLSearchParams(searchParams.toString());
+    next.delete("order");
+    const query = next.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }, [loading, orderRequested, canOrder, searchParams, pathname, router]);
 
   let action;
   if (loading) {
@@ -143,13 +169,15 @@ function OrderPanel({ batch, onRefresh }) {
           size="lg"
           className="w-full"
           onClick={() =>
-            router.push(`/login?next=${encodeURIComponent(pathname)}`)
+            router.push(
+              `/login?next=${encodeURIComponent(`${pathname}?order=1`)}`,
+            )
           }
         >
           Pre-order Now
         </Button>
         <p className="text-center text-xs text-muted-foreground">
-          You will log in first, then come back to this page.
+          You will log in first, then come back to place your pre-order.
         </p>
       </>
     );
