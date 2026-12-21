@@ -1,10 +1,12 @@
 import { RequireRole } from "@/components/layout/route-guard";
-import { WelcomePanel } from "@/components/shared/welcome-panel";
+import { UserOverview } from "@/components/dashboard/user-overview";
+
+export const metadata = { title: "Dashboard" };
 
 export default function UserDashboardPage() {
   return (
     <RequireRole roles={["user"]}>
-      <WelcomePanel />
+      <UserOverview />
     </RequireRole>
   );
 }
