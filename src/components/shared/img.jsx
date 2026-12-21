@@ -3,8 +3,10 @@ import { useState } from "react";
 import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function Img({ src, alt = "", className, ...props }) {
-  const [failed, setFailed] = useState(false);
+export function Img({ src, alt = "", className, loading = "lazy", ...props }) {
+  // Remember which URL failed so a new src automatically gets a fresh attempt.
+  const [failedSrc, setFailedSrc] = useState(null);
+  const failed = Boolean(src) && failedSrc === src;
 
   if (!src || failed) {
     return (
@@ -26,8 +28,9 @@ export function Img({ src, alt = "", className, ...props }) {
     <img
       src={src}
       alt={alt}
-      loading="lazy"
-      onError={() => setFailed(true)}
+      loading={loading}
+      decoding="async"
+      onError={() => setFailedSrc(src)}
       className={cn("object-cover", className)}
       {...props}
     />
