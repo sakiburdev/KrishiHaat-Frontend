@@ -206,3 +206,22 @@
   font-weight: 600;
   color: var(--muted-foreground);
 }
+
+/* Gentle floating for the hero collage. The reduced-motion rule in @layer base turns it off. */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@utility animate-float-delayed {
+  animation: float-y 7.5s ease-in-out 1.2s infinite;
+}
