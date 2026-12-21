@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { LayoutDashboard, LogOut, Menu, User as UserIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -66,19 +66,22 @@ function NavLinks({ pathname, vertical, onNavigate }) {
 function UserMenu({ user, onLogout }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label="Open account menu"
-          className="rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          <Avatar className="size-9 border">
-            <AvatarImage src={user.image || undefined} alt={user.name} />
-            <AvatarFallback className="bg-accent text-sm font-semibold">
-              {initials(user.name)}
-            </AvatarFallback>
-          </Avatar>
-        </button>
+      <DropdownMenuTrigger
+        aria-label="Open account menu"
+        nativeButton
+        render={
+          <button
+            type="button"
+            className="inline-flex rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          />
+        }
+      >
+        <Avatar className="size-9 border">
+          <AvatarImage src={user.image || undefined} alt={user.name} />
+          <AvatarFallback className="bg-accent text-sm font-semibold">
+            {initials(user.name)}
+          </AvatarFallback>
+        </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="space-y-1.5 font-normal">
@@ -87,19 +90,15 @@ function UserMenu({ user, onLogout }) {
           <RoleBadge role={user.role} />
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href={dashboardPath(user.role)}>
-            <LayoutDashboard className="size-4" /> Dashboard
-          </Link>
+        <DropdownMenuItem render={<Link href={dashboardPath(user.role)} />}>
+          <LayoutDashboard className="size-4" /> Dashboard
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/dashboard/profile">
-            <UserIcon className="size-4" /> My profile
-          </Link>
+        <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+          <UserIcon className="size-4" /> My profile
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          onSelect={onLogout}
+          onClick={onLogout}
           className="text-destructive focus:text-destructive"
         >
           <LogOut className="size-4" /> Logout
@@ -141,26 +140,31 @@ export function Navbar() {
               <UserMenu user={user} onLogout={handleLogout} />
             ) : (
               <>
-                <Button asChild variant="ghost">
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/register">Register</Link>
-                </Button>
+                <Link
+                  href="/login"
+                  className={buttonVariants({ variant: "ghost" })}
+                >
+                  Login
+                </Link>
+                <Link href="/register" className={buttonVariants()}>
+                  Register
+                </Link>
               </>
             )}
           </div>
 
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden"
-                aria-label="Open menu"
-              >
-                <Menu className="size-5" />
-              </Button>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="lg:hidden"
+                  aria-label="Open menu"
+                />
+              }
+            >
+              <Menu className="size-5" />
             </SheetTrigger>
             <SheetContent
               side="right"
@@ -205,20 +209,26 @@ export function Navbar() {
                         </div>
                       </div>
                       <div className="grid gap-2">
-                        <Button
-                          asChild
-                          variant="outline"
+                        <Link
+                          href={dashboardPath(user.role)}
                           onClick={() => setOpen(false)}
+                          className={buttonVariants({
+                            variant: "outline",
+                            className: "w-full",
+                          })}
                         >
-                          <Link href={dashboardPath(user.role)}>Dashboard</Link>
-                        </Button>
-                        <Button
-                          asChild
-                          variant="outline"
+                          Dashboard
+                        </Link>
+                        <Link
+                          href="/dashboard/profile"
                           onClick={() => setOpen(false)}
+                          className={buttonVariants({
+                            variant: "outline",
+                            className: "w-full",
+                          })}
                         >
-                          <Link href="/dashboard/profile">My profile</Link>
-                        </Button>
+                          My profile
+                        </Link>
                         <Button
                           variant="ghost"
                           className="text-destructive"
@@ -230,16 +240,23 @@ export function Navbar() {
                     </div>
                   ) : (
                     <div className="grid gap-2">
-                      <Button
-                        asChild
-                        variant="outline"
+                      <Link
+                        href="/login"
                         onClick={() => setOpen(false)}
+                        className={buttonVariants({
+                          variant: "outline",
+                          className: "w-full",
+                        })}
                       >
-                        <Link href="/login">Login</Link>
-                      </Button>
-                      <Button asChild onClick={() => setOpen(false)}>
-                        <Link href="/register">Register</Link>
-                      </Button>
+                        Login
+                      </Link>
+                      <Link
+                        href="/register"
+                        onClick={() => setOpen(false)}
+                        className={buttonVariants({ className: "w-full" })}
+                      >
+                        Register
+                      </Link>
                     </div>
                   )}
                 </div>
