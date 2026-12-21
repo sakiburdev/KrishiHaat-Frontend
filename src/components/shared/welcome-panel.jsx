@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { useAuth } from "@/components/providers/auth-provider";
 
@@ -27,9 +27,9 @@ export function WelcomePanel() {
         {user?.farmName && <p>Farm: {user.farmName}</p>}
       </div>
       <div className="flex gap-3">
-        <Button asChild variant="outline">
-          <Link href="/">Home</Link>
-        </Button>
+        <Link href="/" className={buttonVariants({ variant: "outline" })}>
+          Home
+        </Link>
         <Button
           variant="secondary"
           onClick={async () => {

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CircleCheck, CircleX, TriangleAlert } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { formatBDT, formatKg } from "@/lib/format";
@@ -117,21 +117,33 @@ export function PaymentResult({ kind }) {
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           {kind === "success" ? (
             <>
-              <Button asChild size="lg">
-                <Link href="/dashboard/user/orders">My Orders</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/batches">Browse more</Link>
-              </Button>
+              <Link
+                href="/dashboard/user/orders"
+                className={buttonVariants({ size: "lg" })}
+              >
+                My Orders
+              </Link>
+              <Link
+                href="/batches"
+                className={buttonVariants({ size: "lg", variant: "outline" })}
+              >
+                Browse more
+              </Link>
             </>
           ) : (
             <>
-              <Button asChild size="lg">
-                <Link href={batchHref}>Back to the batch</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/dashboard/user/orders">My Orders</Link>
-              </Button>
+              <Link
+                href={batchHref}
+                className={buttonVariants({ size: "lg" })}
+              >
+                Back to the batch
+              </Link>
+              <Link
+                href="/dashboard/user/orders"
+                className={buttonVariants({ size: "lg", variant: "outline" })}
+              >
+                My Orders
+              </Link>
             </>
           )}
         </div>

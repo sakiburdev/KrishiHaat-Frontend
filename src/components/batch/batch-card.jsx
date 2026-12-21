@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CalendarDays, MapPin, Star, Tractor } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Img } from "@/components/shared/img";
 import { DateStamp } from "@/components/batch/date-stamp";
 import { KgRibbon } from "@/components/batch/kg-ribbon";
@@ -119,9 +119,12 @@ export function BatchCard({ batch, index = 0 }) {
               Sold Out
             </Button>
           ) : (
-            <Button asChild className="w-full">
-              <Link href={href}>View Details</Link>
-            </Button>
+            <Link
+              href={href}
+              className={buttonVariants({ className: "w-full" })}
+            >
+              View Details
+            </Link>
           )}
         </div>
       </div>

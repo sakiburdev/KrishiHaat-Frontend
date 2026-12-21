@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export function NotFoundView() {
   return (
@@ -40,9 +40,9 @@ export function NotFoundView() {
             take you back to the harvest.
           </p>
         </div>
-        <Button asChild size="lg">
-          <Link href="/">Back to Home</Link>
-        </Button>
+        <Link href="/" className={buttonVariants({ size: "lg" })}>
+          Back to Home
+        </Link>
       </div>
     </div>
   );
