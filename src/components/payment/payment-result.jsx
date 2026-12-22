@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CircleCheck, CircleX, TriangleAlert } from "lucide-react";
+import { toast } from "sonner";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
@@ -38,6 +39,39 @@ export function PaymentResult({ kind }) {
     kind === "success" &&
     (params.get("result") === "refund_pending" ||
       order?.paymentStatus === "refund_pending");
+  const toastedRef = useRef(false);
+
+  useEffect(() => {
+    if (toastedRef.current) return;
+
+    if (kind === "success") {
+      if (loading) return;
+      toastedRef.current = true;
+      if (refund) {
+        toast.warning("Sold out — refund pending", {
+          description:
+            "Your payment arrived, but the batch sold out first. Your order is cancelled and your refund is pending.",
+        });
+      } else {
+        toast.success("Payment received", {
+          description: "Your pre-order is confirmed.",
+        });
+      }
+      return;
+    }
+
+    toastedRef.current = true;
+    if (kind === "cancel") {
+      toast.info("Payment cancelled", {
+        description: "You cancelled the payment. Nothing was charged.",
+      });
+    } else {
+      toast.error("Payment failed", {
+        description: "The payment did not go through. Nothing was charged.",
+      });
+    }
+  }, [kind, loading, refund]);
+
   const batchHref = order?.batchId ? `/batches/${order.batchId}` : "/batches";
 
   let view;
