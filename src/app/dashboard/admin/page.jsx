@@ -1,10 +1,10 @@
 import { RequireRole } from "@/components/layout/route-guard";
-import { WelcomePanel } from "@/components/shared/welcome-panel";
+import { AdminOverview } from "@/components/dashboard/admin-overview";
 
 export default function AdminDashboardPage() {
   return (
     <RequireRole roles={["admin"]}>
-      <WelcomePanel />
+      <AdminOverview />
     </RequireRole>
   );
 }
