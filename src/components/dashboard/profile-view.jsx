@@ -8,6 +8,9 @@ import {
   BadgeCheck,
   CalendarDays,
   Camera,
+  Eye,
+  EyeOff,
+  KeyRound,
   LoaderCircle,
   Mail,
   MapPin,
@@ -23,6 +26,7 @@ import { Field, NativeSelect } from "@/components/shared/form-field";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { useAuth } from "@/components/providers/auth-provider";
 import { api } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { DISTRICTS } from "@/lib/constants";
 import { formatDate, initials } from "@/lib/format";
 import { uploadImage } from "@/lib/upload";
@@ -77,6 +81,211 @@ function buildSchema(isOperator) {
         });
       }
     });
+}
+
+const passwordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required."),
+    newPassword: z
+      .string()
+      .min(1, "New password is required.")
+      .min(6, "Password must be at least 6 characters.")
+      .regex(/[A-Z]/, "Add at least one uppercase letter.")
+      .regex(/[a-z]/, "Add at least one lowercase letter."),
+    confirmPassword: z.string().min(1, "Please confirm your new password."),
+  })
+  .superRefine((values, ctx) => {
+    if (values.currentPassword && values.newPassword === values.currentPassword) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["newPassword"],
+        message: "New password must be different from your current password.",
+      });
+    }
+    if (
+      values.confirmPassword &&
+      values.newPassword !== values.confirmPassword
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "Passwords do not match.",
+      });
+    }
+  });
+
+function PasswordInput({
+  id,
+  label,
+  error,
+  hint,
+  visible,
+  onToggle,
+  registration,
+  className,
+  ...inputProps
+}) {
+  return (
+    <Field
+      label={label}
+      htmlFor={id}
+      error={error}
+      hint={hint}
+      className={className}
+    >
+      <div className="relative">
+        <Input
+          id={id}
+          type={visible ? "text" : "password"}
+          aria-invalid={Boolean(error)}
+          className="h-10 pr-11"
+          {...inputProps}
+          {...registration}
+        />
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label={
+            visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`
+          }
+          className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted-foreground hover:text-foreground"
+        >
+          {visible ? (
+            <EyeOff className="size-4" />
+          ) : (
+            <Eye className="size-4" />
+          )}
+        </button>
+      </div>
+    </Field>
+  );
+}
+
+function PasswordForm() {
+  const [showPassword, setShowPassword] = useState({
+    currentPassword: false,
+    newPassword: false,
+    confirmPassword: false,
+  });
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(passwordSchema),
+    defaultValues: {
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    },
+  });
+
+  const toggleVisibility = (field) =>
+    setShowPassword((current) => ({ ...current, [field]: !current[field] }));
+
+  const onSubmit = async (values) => {
+    const { error } = await authClient.changePassword({
+      currentPassword: values.currentPassword,
+      newPassword: values.newPassword,
+      revokeOtherSessions: false,
+    });
+
+    if (error) {
+      if (error.code === "INVALID_PASSWORD") {
+        setError("currentPassword", {
+          type: "server",
+          message: "Current password is incorrect.",
+        });
+        toast.error("Current password is incorrect.");
+        return;
+      }
+      if (error.code === "CREDENTIAL_ACCOUNT_NOT_FOUND") {
+        toast.error(
+          "This account does not have a password yet. Password change is only available for email and password accounts.",
+        );
+        return;
+      }
+      toast.error(
+        error.message || "Could not update your password. Please try again.",
+      );
+      return;
+    }
+
+    reset();
+    setShowPassword({
+      currentPassword: false,
+      newPassword: false,
+      confirmPassword: false,
+    });
+    toast.success("Password updated successfully.");
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+      <div>
+        <h2 className="font-display text-lg font-bold">Change password</h2>
+        <p className="mt-0.5 text-sm text-muted-foreground">
+          Choose a new password. You will stay signed in on this device.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <PasswordInput
+          id="currentPassword"
+          label="Current password"
+          error={errors.currentPassword?.message}
+          visible={showPassword.currentPassword}
+          onToggle={() => toggleVisibility("currentPassword")}
+          registration={register("currentPassword")}
+          autoComplete="current-password"
+          placeholder="Enter your current password"
+          className="sm:col-span-2"
+        />
+
+        <PasswordInput
+          id="newPassword"
+          label="New password"
+          error={errors.newPassword?.message}
+          hint="At least 6 characters with one uppercase and one lowercase letter."
+          visible={showPassword.newPassword}
+          onToggle={() => toggleVisibility("newPassword")}
+          registration={register("newPassword")}
+          autoComplete="new-password"
+          placeholder="Create a new password"
+        />
+
+        <PasswordInput
+          id="confirmPassword"
+          label="Confirm new password"
+          error={errors.confirmPassword?.message}
+          visible={showPassword.confirmPassword}
+          onToggle={() => toggleVisibility("confirmPassword")}
+          registration={register("confirmPassword")}
+          autoComplete="new-password"
+          placeholder="Re-enter your new password"
+        />
+      </div>
+
+      <div className="flex flex-col-reverse gap-2 border-t pt-6 sm:flex-row sm:justify-end">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={isSubmitting}
+          className="gap-2"
+        >
+          {isSubmitting ? (
+            <LoaderCircle className="size-4 animate-spin" />
+          ) : (
+            <KeyRound className="size-4" />
+          )}
+          {isSubmitting ? "Updating password..." : "Update password"}
+        </Button>
+      </div>
+    </form>
+  );
 }
 
 function ProfileForm({ user }) {
@@ -447,15 +656,21 @@ export function ProfileView() {
           </p>
         </aside>
 
-        <section className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
-          {user.role === "admin" && (
-            <p className="mb-6 rounded-xl border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
-              You are signed in as an administrator. Your name and contact
-              details are shown on your account.
-            </p>
-          )}
-          <ProfileForm key={user._id} user={user} />
-        </section>
+        <div className="space-y-6">
+          <section className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+            {user.role === "admin" && (
+              <p className="mb-6 rounded-xl border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+                You are signed in as an administrator. Your name and contact
+                details are shown on your account.
+              </p>
+            )}
+            <ProfileForm key={user._id} user={user} />
+          </section>
+
+          <section className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+            <PasswordForm />
+          </section>
+        </div>
       </div>
     </div>
   );
