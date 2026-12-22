@@ -90,6 +90,7 @@ function CropForm({ crop, onDone }) {
     try {
       const { url } = await uploadImage(file);
       setValue("image", url, { shouldDirty: true, shouldValidate: true });
+      toast.success("Photo uploaded.");
     } catch (error) {
       toast.error(
         error?.message || "Could not upload the photo. Please try again.",
