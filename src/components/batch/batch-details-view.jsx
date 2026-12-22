@@ -216,6 +216,13 @@ function OrderPanel({ batch, onRefresh }) {
       <KgRibbon available={batch.availableKg} total={batch.totalKg} />
 
       <dl className="space-y-2 text-sm">
+        <div className="flex justify-between gap-4">
+          <dt className="text-muted-foreground">Available</dt>
+          <dd className="text-right font-medium">
+            {formatKg(batch.availableKg)} available of{" "}
+            {formatKg(batch.totalKg)}
+          </dd>
+        </div>
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Minimum order</dt>
           <dd className="font-medium">{formatKg(batch.minOrderKg)}</dd>
