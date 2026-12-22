@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 export function StatCard({
@@ -6,12 +7,21 @@ export function StatCard({
   hint,
   icon: Icon,
   tone = "default",
+  loading = false,
+  format,
   className,
 }) {
   const toneClass =
     tone === "success"
       ? "text-emerald-700 dark:text-emerald-400"
       : "text-foreground";
+
+  const hasValue = value !== undefined && value !== null;
+  const displayValue = hasValue
+    ? format
+      ? format(value)
+      : value
+    : "—";
 
   return (
     <div className={cn("rounded-2xl border bg-card p-5 shadow-sm", className)}>
@@ -26,14 +36,18 @@ export function StatCard({
         )}
       </div>
       <dd className="mt-5">
-        <span
-          className={cn(
-            "block font-display text-3xl font-bold leading-none tracking-tight",
-            toneClass,
-          )}
-        >
-          {value}
-        </span>
+        {loading ? (
+          <Skeleton className="h-8 w-28" />
+        ) : (
+          <span
+            className={cn(
+              "block font-display text-3xl font-bold leading-none tracking-tight",
+              toneClass,
+            )}
+          >
+            {displayValue}
+          </span>
+        )}
         {hint && (
           <span className="mt-2.5 block text-xs leading-relaxed text-muted-foreground">
             {hint}
