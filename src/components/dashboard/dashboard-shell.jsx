@@ -4,16 +4,22 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
+  Boxes,
   CreditCard,
   Home,
   LayoutDashboard,
   LoaderCircle,
   LogOut,
   Menu,
+  Package,
+  PackagePlus,
   PanelLeftClose,
   PanelLeftOpen,
+  Receipt,
   ShoppingBasket,
+  Sprout,
   UserRound,
+  Users,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -56,6 +62,16 @@ const NAV_ITEMS = {
       icon: LayoutDashboard,
       exact: true,
     },
+    {
+      href: "/dashboard/operator/my-batches",
+      label: "My Batches",
+      icon: Package,
+    },
+    {
+      href: "/dashboard/operator/add-batch",
+      label: "Add Batch",
+      icon: PackagePlus,
+    },
     { href: "/dashboard/profile", label: "Profile", icon: UserRound },
   ],
   admin: [
@@ -64,6 +80,14 @@ const NAV_ITEMS = {
       label: "Overview",
       icon: LayoutDashboard,
       exact: true,
+    },
+    { href: "/dashboard/admin/users", label: "Users", icon: Users },
+    { href: "/dashboard/admin/crops", label: "Crops", icon: Sprout },
+    { href: "/dashboard/admin/batches", label: "Batches", icon: Boxes },
+    {
+      href: "/dashboard/admin/transactions",
+      label: "Transactions",
+      icon: Receipt,
     },
     { href: "/dashboard/profile", label: "Profile", icon: UserRound },
   ],
