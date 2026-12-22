@@ -13,7 +13,7 @@ import {
   Trash2,
   Truck,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -38,7 +38,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Img } from "@/components/shared/img";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { useAuth } from "@/components/providers/auth-provider";
-import { useFetch } from "@/hooks/use-fetch";
+import { useFetch } from "@/lib/use-fetch";
 import { api } from "@/lib/api";
 import { formatBDT, formatDate, formatKg } from "@/lib/format";
 
@@ -149,29 +149,24 @@ export function MyBatches() {
       className: "w-12 text-right",
       cell: (batch) => (
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              aria-label={`Actions for ${batch.title}`}
-            >
-              <Ellipsis className="size-4" /> Actions
-            </Button>
+          <DropdownMenuTrigger
+            aria-label={`Actions for ${batch.title}`}
+            className={buttonVariants({ variant: "outline", size: "sm", className: "gap-1.5" })}
+          >
+            <Ellipsis className="size-4" /> Actions
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuItem asChild>
-              <Link href={`/dashboard/operator/my-batches/${batch._id}`}>
-                <Eye className="size-4" /> View orders
-              </Link>
+            <DropdownMenuItem render={<Link href={`/dashboard/operator/my-batches/${batch._id}`} />}>
+              <Eye className="size-4" /> View orders
             </DropdownMenuItem>
 
             {batch.status === "open" && (
               <>
-                <DropdownMenuItem onSelect={() => setEditing(batch)}>
+                <DropdownMenuItem onClick={() => setEditing(batch)}>
                   <Pencil className="size-4" /> Edit batch
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onSelect={() => setConfirm({ action: "dispatched", batch })}
+                  onClick={() => setConfirm({ action: "dispatched", batch })}
                 >
                   <Truck className="size-4" /> Mark Dispatched
                 </DropdownMenuItem>
@@ -179,7 +174,7 @@ export function MyBatches() {
             )}
             {batch.status === "dispatched" && (
               <DropdownMenuItem
-                onSelect={() => setConfirm({ action: "delivered", batch })}
+                onClick={() => setConfirm({ action: "delivered", batch })}
               >
                 <PackageCheck className="size-4" /> Mark Delivered
               </DropdownMenuItem>
@@ -188,14 +183,14 @@ export function MyBatches() {
             <DropdownMenuSeparator />
             {batch.status === "open" && (
               <DropdownMenuItem
-                onSelect={() => setConfirm({ action: "cancelled", batch })}
+                onClick={() => setConfirm({ action: "cancelled", batch })}
                 className="text-destructive focus:text-destructive"
               >
                 <Ban className="size-4" /> Cancel Batch
               </DropdownMenuItem>
             )}
             <DropdownMenuItem
-              onSelect={() => setConfirm({ action: "delete", batch })}
+              onClick={() => setConfirm({ action: "delete", batch })}
               className="text-destructive focus:text-destructive"
             >
               <Trash2 className="size-4" /> Delete
@@ -216,11 +211,12 @@ export function MyBatches() {
         description="Edit, dispatch, deliver or cancel your harvest batches."
         actions={
           user.isVerified ? (
-            <Button asChild>
-              <Link href="/dashboard/operator/add-batch">
-                <PackagePlus className="size-4" /> Add Batch
-              </Link>
-            </Button>
+            <Link
+              href="/dashboard/operator/add-batch"
+              className={buttonVariants({ className: "gap-2" })}
+            >
+              <PackagePlus className="size-4" /> Add Batch
+            </Link>
           ) : null
         }
       />
@@ -239,9 +235,12 @@ export function MyBatches() {
             text="Create your first batch and buyers can start pre-ordering."
             action={
               user.isVerified && (
-                <Button asChild>
-                  <Link href="/dashboard/operator/add-batch">Add Batch</Link>
-                </Button>
+                <Link
+                  href="/dashboard/operator/add-batch"
+                  className={buttonVariants()}
+                >
+                  Add Batch
+                </Link>
               )
             }
           />

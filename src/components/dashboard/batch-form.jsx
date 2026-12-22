@@ -141,15 +141,17 @@ export function BatchForm({ mode, crops = [], operator, batch, onDone }) {
     if (!file) return;
 
     setUploading(true);
-    const result = await uploadImage(file);
-    setUploading(false);
-
-    if (!result.ok) {
-      toast.error(result.message);
-      return;
+    try {
+      const { url } = await uploadImage(file);
+      setValue("image", url, { shouldDirty: true, shouldValidate: true });
+      toast.success("Photo uploaded.");
+    } catch (error) {
+      toast.error(
+        error?.message || "Could not upload the photo. Please try again.",
+      );
+    } finally {
+      setUploading(false);
     }
-    setValue("image", result.url, { shouldDirty: true, shouldValidate: true });
-    toast.success("Photo uploaded.");
   };
 
   const useCropPhoto = () => {

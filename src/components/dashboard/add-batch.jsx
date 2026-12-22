@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { BatchForm } from "@/components/dashboard/batch-form";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { VerificationBanner } from "@/components/dashboard/verification-banner";
@@ -10,7 +10,7 @@ import { ErrorState } from "@/components/shared/error-state";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/components/providers/auth-provider";
-import { useFetch } from "@/hooks/use-fetch";
+import { useFetch } from "@/lib/use-fetch";
 
 export function AddBatch() {
   const { user } = useAuth();
@@ -30,9 +30,12 @@ export function AddBatch() {
           title="Add Batch is locked"
           text="Once an admin verifies your account, you can list your upcoming harvest here."
           action={
-            <Button asChild variant="outline">
-              <Link href="/dashboard/operator">Back to overview</Link>
-            </Button>
+            <Link
+              href="/dashboard/operator"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Back to overview
+            </Link>
           }
         />
       </div>

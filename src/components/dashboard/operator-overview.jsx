@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { Boxes, PackageOpen, PackagePlus, Scale, Wallet } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { VerificationBanner } from "@/components/dashboard/verification-banner";
 import { ErrorState } from "@/components/shared/error-state";
 import { useAuth } from "@/components/providers/auth-provider";
-import { useFetch } from "@/hooks/use-fetch";
+import { useFetch } from "@/lib/use-fetch";
 import { formatBDT, formatKg } from "@/lib/format";
 
 export function OperatorOverview() {
@@ -22,17 +22,21 @@ export function OperatorOverview() {
         description="Your harvest batches and sales at a glance."
         actions={
           <>
-            <Button asChild variant="outline">
-              <Link href="/dashboard/operator/my-batches">My Batches</Link>
-            </Button>
+            <Link
+              href="/dashboard/operator/my-batches"
+              className={buttonVariants({ variant: "outline", className: "gap-2" })}
+            >
+              My Batches
+            </Link>
             {user.isVerified ? (
-              <Button asChild>
-                <Link href="/dashboard/operator/add-batch">
-                  <PackagePlus className="size-4" /> Add Batch
-                </Link>
-              </Button>
+              <Link
+                href="/dashboard/operator/add-batch"
+                className={buttonVariants({ className: "gap-2" })}
+              >
+                <PackagePlus className="size-4" /> Add Batch
+              </Link>
             ) : (
-              <Button disabled>
+              <Button disabled className="gap-2">
                 <PackagePlus className="size-4" /> Add Batch
               </Button>
             )}

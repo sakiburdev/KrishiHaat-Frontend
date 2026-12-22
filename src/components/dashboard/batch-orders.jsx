@@ -15,7 +15,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
-import { useFetch } from "@/hooks/use-fetch";
+import { useFetch } from "@/lib/use-fetch";
 import { formatBDT, formatDate, formatKg } from "@/lib/format";
 
 const columns = [
