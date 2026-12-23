@@ -32,6 +32,22 @@ import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 function NavLinks({ pathname, vertical, onNavigate }) {
+  const handleClick = (event, href) => {
+    onNavigate?.();
+    if (
+      href === "/" &&
+      pathname === "/" &&
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+    }
+  };
+
   return (
     <nav
       className={cn("flex gap-1", vertical ? "flex-col" : "items-center")}
@@ -46,7 +62,7 @@ function NavLinks({ pathname, vertical, onNavigate }) {
           <Link
             key={link.href}
             href={link.href}
-            onClick={onNavigate}
+            onClick={(event) => handleClick(event, link.href)}
             aria-current={active ? "page" : undefined}
             className={cn(
               "rounded-full px-4 py-2 text-sm font-medium transition-colors",
