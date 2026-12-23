@@ -12,10 +12,10 @@ This repository is the **web client**. The REST API lives in the server reposito
 
 | What | Link |
 |---|---|
-| Live website | https://YOUR-CLIENT-DOMAIN.vercel.app |
-| Server API | https://YOUR-SERVER-DOMAIN.vercel.app |
-| Client repository | https://github.com/YOUR-GITHUB-USERNAME/krishihaat-client |
-| Server repository | https://github.com/YOUR-GITHUB-USERNAME/krishihaat-server |
+| Live website | Pending first Vercel deployment (update this table after deploying) |
+| Server API | Pending first Vercel deployment (update this table after deploying) |
+| Client repository | https://github.com/sakiburdev/KrishiHaat-Frontend |
+| Server repository | https://github.com/sakiburdev/KrishiHaat-Backend |
 
 ## Test accounts
 
@@ -29,7 +29,7 @@ This repository is the **web client**. The REST API lives in the server reposito
 | User (buyer) | buyer2@krishihaat.com | User@123 |
 | User (buyer, has an unreviewed delivered order) | buyer3@krishihaat.com | User@123 |
 
-**Payments run in Stripe test mode.** Use the card `4242 4242 4242 4242`, any future expiry date and any CVC.
+**The local demo configuration uses Stripe test mode.** Use the card `4242 4242 4242 4242`, any future expiry date and any CVC.
 
 ## Key features
 
@@ -70,7 +70,9 @@ The Gemini key is only on the server. This client calls the server's own API.
 
 ## Payment note
 
-The assignment mentions SSLCommerz. Because the SSLCommerz sandbox was not working, this project uses **Stripe Checkout in test mode** with the same flow: the server calculates the total, saves the order as pending and unpaid, redirects to the payment page, verifies the payment on the server and only then confirms the order. Stripe does not support BDT, so the amount is converted to US dollars at BDT 120 = USD 1, and the BDT amount is always shown to the user. The approach was agreed with the mentor.
+The assignment mentions SSLCommerz. Because the SSLCommerz sandbox was not working, this project uses **Stripe Checkout** with the same flow: the server calculates the total, saves the order as pending and unpaid, redirects to the payment page, verifies the payment on the server (success redirect, Stripe webhook and stale-order check) and only then confirms the order. Stripe does not support BDT, so the server converts the total to US dollars using `BDT_TO_USD_RATE` (demo default BDT 120 = USD 1), and the BDT amount is always shown to the user. Local/demo deployments use Stripe test keys; production uses the Stripe keys configured in the backend environment. The approach was agreed with the mentor.
+
+The payment result pages read the order back from the API and only show payment received, failed, cancelled or refund-pending status after the server has verified it.
 
 ## Pages
 
@@ -123,4 +125,33 @@ npm install
 npm run dev
 ```
 
-The server must be running too. Add your own keys to a `.env.local` file.
+The server must be running too. Copy `.env.example` to `.env.local` and fill in your values.
+
+| Variable | Required | Where | Purpose |
+|---|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Yes | `.env.local` and Vercel Project Settings | Public URL of the backend API (no trailing slash), e.g. `http://localhost:5000` locally or `https://<backend>.vercel.app` in production. Also used for `/api/auth/*` rewrites. |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | Yes for image uploads | `.env.local` and Vercel Project Settings | ImgBB API key used by the browser for crop, batch and profile image uploads. It is a public client key; never put server secrets in `NEXT_PUBLIC_*` variables. |
+
+## Deploy to Vercel (CLI)
+
+This repository is the frontend Vercel project. Deploy the backend first (or deploy previews first to learn both URLs) because `NEXT_PUBLIC_API_URL` must be the backend URL before the production frontend build runs.
+
+1. Deploy the backend repo as a separate Vercel project and note its production URL.
+2. In Vercel, open the frontend project (Root Directory: repository root) and set `NEXT_PUBLIC_API_URL` to the backend HTTPS URL, plus `NEXT_PUBLIC_IMGBB_API_KEY`.
+3. Set the backend's `CLIENT_URL` and `BETTER_AUTH_URL` to this frontend's production HTTPS URL, set `SERVER_URL` to the backend HTTPS URL, and configure the backend Stripe webhook endpoint (see the server README).
+4. Redeploy the backend so the URL/auth settings take effect, then redeploy the frontend production build.
+
+From this repository directory in the VS Code terminal:
+
+```bash
+npm run lint
+npm run build
+vercel login
+vercel link
+vercel env add NEXT_PUBLIC_API_URL production
+vercel env add NEXT_PUBLIC_IMGBB_API_KEY production
+vercel          # preview deployment
+vercel --prod   # production deployment
+```
+
+Vercel auto-detects Next.js; no `vercel.json` is required. `next.config.mjs` refuses a production/Vercel build if `NEXT_PUBLIC_API_URL` is missing, uses `localhost`/`127.0.0.1`, or is not HTTPS. Update the **Live links** table in both READMEs after the first successful deployment.

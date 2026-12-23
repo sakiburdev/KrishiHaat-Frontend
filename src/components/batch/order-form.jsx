@@ -213,8 +213,8 @@ export function OrderForm({ batch, user, onRefresh }) {
         {busy ? "Please wait..." : "Continue to secure payment"}
       </Button>
       <p className="text-center text-xs text-muted-foreground">
-        Payment is handled by Stripe (test mode). The total is converted to US
-        dollars at ৳120 = $1.
+        Payment is handled securely by Stripe. The final USD charge is
+        calculated by the server at checkout.
       </p>
     </form>
   );
