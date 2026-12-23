@@ -71,13 +71,13 @@ export function PaymentResult() {
         description: "Your pre-order is confirmed.",
       });
     } else if (state === "refund") {
-      toast.warning("Sold out — refund pending", {
+      toast.warning("Refund pending", {
         description:
-          "Your payment arrived, but the batch sold out first. Your order is cancelled and your refund is pending.",
+          "Your payment was received, but this order could not be fulfilled. Your order is cancelled and your refund is pending.",
       });
     } else if (state === "cancelled") {
       toast.info("Payment cancelled", {
-        description: "You cancelled the payment. Nothing was charged.",
+        description: "The checkout was cancelled or expired. Nothing was charged.",
       });
     } else if (state === "failed") {
       toast.error("Payment failed", {
@@ -108,15 +108,15 @@ export function PaymentResult() {
     view = {
       Icon: TriangleAlert,
       tone: "warn",
-      title: "Sold out, refund pending",
-      text: "Your payment arrived, but the last kilograms were taken by another buyer a moment earlier. Your order is cancelled and your money will be refunded.",
+      title: "Refund pending",
+      text: "Your payment was received, but this order could not be fulfilled and has been cancelled. Your refund is pending.",
     };
   } else if (state === "cancelled") {
     view = {
       Icon: CircleX,
       tone: "warn",
       title: "Payment cancelled",
-      text: "You cancelled the payment. Nothing was charged.",
+      text: "The checkout was cancelled or expired. Nothing was charged.",
     };
   } else if (state === "failed") {
     view = {
