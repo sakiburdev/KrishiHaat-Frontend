@@ -162,15 +162,7 @@ cd krishihaat-client
 npm install
 ```
 
-### 4. Configure Environment Variables
-
-Create a `.env.local` file in the project root:
-
-```env
-NEXT_PUBLIC_API_URL=https://krishihaat-backend-sigma.vercel.app
-```
-
-### 5. Start the Development Server
+### 4. Start the Development Server
 
 ```bash
 npm run dev
