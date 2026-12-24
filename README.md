@@ -1,167 +1,205 @@
-# KrishiHaat – Frontend
+# 🌱 KrishiHaat — Farm-to-Home Harvest Pre-Order Platform
 
-KrishiHaat is a modern, responsive agricultural marketplace that connects farmers and buyers through a user-friendly digital platform. The frontend provides an intuitive interface for browsing agricultural products, managing orders, completing payments, and accessing role-based dashboards.
+KrishiHaat is a full-stack farm-to-home harvest pre-order platform that connects farmers directly with buyers. It allows buyers to discover upcoming harvests, pre-order fresh agricultural products, and purchase directly from verified farmer groups.
 
-## 🌐 Live Website
+The platform provides separate dashboards for Buyers, Operators, and Admins to manage orders, harvest batches, users, and platform activities.
 
-**Live URL:** https://krishihaat-frontend-rosy.vercel.app
+## 🔗 Live Application
+
+**Frontend:** https://krishihaat-frontend-rosy.vercel.app
+
+**Backend API:** https://krishihaat-backend-sigma.vercel.app
+
+**Client Repository:** https://github.com/sakiburdev/KrishiHaat-Frontend.git
+
+**Server Repository:** https://github.com/sakiburdev/KrishiHaat-Backend.git
 
 ## 🎯 Project Purpose
 
-The purpose of the KrishiHaat frontend is to provide buyers, operators, and administrators with an easy-to-use interface for managing agricultural marketplace activities.
+In traditional agricultural markets, farmers often depend on multiple intermediaries to sell their products, while buyers have limited opportunities to purchase fresh produce directly from the source.
 
-It allows buyers to discover and purchase fresh agricultural products, operators to manage their product batches, and administrators to monitor the platform through dedicated dashboards.
+KrishiHaat aims to reduce this gap by introducing a pre-order-based marketplace where:
+
+- Farmers and agricultural groups can publish upcoming harvest batches.
+- Buyers can browse available harvests and place pre-orders.
+- Buyers can make secure online payments.
+- Operators can manage their harvest batches and track orders.
+- Admins can manage users, verify operators, and monitor platform activities.
+
+The main goal is to create a transparent and convenient connection between farmers and consumers.
+
+## 🔐 Demo Admin Credentials
+
+**Admin Email:** admin@gmail.com
+
+**Admin Password:** Krishi
+
 
 ## ✨ Key Features
 
 ### Authentication & User Management
-- Email and password authentication.
-- Google OAuth authentication.
-- Secure session management using Better Auth.
-- Role-based access for Buyers, Operators, and Admins.
-- Protected dashboard routes.
+- Email and password authentication using Better Auth.
+- Google authentication.
+- Role-based access for Buyer, Operator, and Admin.
+- Operator verification by Admin.
+- Profile management.
 
-### Marketplace
-- Browse agricultural products by category.
-- Search and filter available products.
-- View product details, pricing, quantity, and harvest information.
-- Explore farmer and farm information.
-- Display product availability and sold-out status.
+### Harvest Marketplace
+- Browse available harvest batches.
+- View detailed crop and harvest information.
+- Search batches by title or crop name.
+- Filter by crop category and district.
+- Sort by price and harvest date.
+- Server-side pagination.
+- Sold-out and availability status.
 
-### Buyer Dashboard
-- Browse and purchase agricultural products.
-- Manage orders and view order details.
+### Buyer Features
+- Place harvest pre-orders by kilogram.
+- Calculate order totals with delivery charges.
 - Complete payments using Stripe.
-- Submit ratings and reviews for eligible purchases.
+- Track order status.
+- View payment history.
 - Download order invoices as PDF.
+- Submit ratings and reviews.
 
 ### Operator Dashboard
-- Manage agricultural batches and product listings.
-- Monitor available quantities and sales.
-- View order and revenue information.
-- Manage farm-related information.
+- Create and manage harvest batches.
+- Monitor available and sold quantities.
+- View buyers and orders.
+- Update harvest batch status.
+- Access sales and revenue statistics.
 
 ### Admin Dashboard
-- Manage users and platform roles.
-- Review operator accounts.
-- Monitor products, batches, orders, and payments.
-- View platform statistics and revenue reports.
+- Manage crop categories and crop information.
+- Verify and manage operators.
+- Manage platform users.
+- Monitor harvest batches and transactions.
+- View platform statistics and revenue analytics.
 
 ### AI Assistant
-- AI-powered agricultural marketplace assistant.
-- Find suitable products based on buyer requirements.
-- Get relevant product and batch recommendations.
+- AI-powered harvest assistance using Google Gemini.
+- Helps buyers find suitable harvest batches.
+- Uses relevant platform data to provide useful recommendations.
 
 ### Additional Features
-- Dark and Light theme support.
 - Responsive design for mobile, tablet, and desktop.
-- Loading, error, and empty states.
-- Toast notifications.
+- Dark and Light theme.
+- Loading skeletons and friendly empty states.
+- Custom 404 Not Found page.
+- Toast notifications and confirmation dialogs.
 - Interactive charts and dashboard statistics.
-- Smooth animations and modern UI components.
+- Smooth animations using Motion.
 
-## 🛠️ Technologies & NPM Packages
+## 🛠️ Technology Stack
 
-### Core Technologies
-- Next.js 16
-- React 19
-- JavaScript (JSX)
-- Tailwind CSS 4
-- shadcn/ui
-- Better Auth
+| Category | Technologies |
+|---|---|
+| Framework | Next.js 16 |
+| UI Library | React 19 |
+| Language | JavaScript (JSX) |
+| Styling | Tailwind CSS 4 |
+| UI Components | shadcn/ui |
+| Authentication | Better Auth |
+| Form Handling | React Hook Form |
+| Validation | Zod |
+| Animation | Motion |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Notifications | Sonner |
+| Theme | next-themes |
+| PDF Invoice | jsPDF, jsPDF AutoTable |
+| API Communication | Fetch API |
+
+## 📦 NPM Packages Used
 
 ### Dependencies
 
-| Package | Purpose |
-|---|---|
-| `next` | React framework |
-| `react` | UI library |
-| `react-dom` | React DOM rendering |
-| `better-auth` | Authentication |
-| `@base-ui/react` | UI primitives |
-| `shadcn` | UI component tooling |
-| `tailwindcss` | Utility-first CSS |
-| `tw-animate-css` | CSS animations |
-| `motion` | Animations and transitions |
-| `lucide-react` | Icons |
-| `recharts` | Charts and data visualization |
-| `react-hook-form` | Form management |
-| `zod` | Schema validation |
-| `@hookform/resolvers` | Form validation integration |
-| `jspdf` | PDF generation |
-| `jspdf-autotable` | PDF table generation |
-| `next-themes` | Dark and Light theme |
-| `sonner` | Toast notifications |
-| `class-variance-authority` | Component variants |
-| `cn` | Class name utility |
+- `next`
+- `react`
+- `react-dom`
+- `better-auth`
+- `@base-ui/react`
+- `@hookform/resolvers`
+- `react-hook-form`
+- `zod`
+- `lucide-react`
+- `motion`
+- `recharts`
+- `next-themes`
+- `jspdf`
+- `jspdf-autotable`
+- `sonner`
+- `class-variance-authority`
+- `cn`
+- `shadcn`
+- `tw-animate-css`
 
 ### Development Dependencies
-- `eslint`
-- `eslint-config-next`
+
+- `tailwindcss`
 - `@tailwindcss/postcss`
 - `@tailwindcss/turbopack`
+- `eslint`
+- `eslint-config-next`
 
-## 🚀 Installation & Setup
+## ⚙️ Installation & Setup
 
-### Prerequisites
-- Node.js
-- npm
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_CLIENT_GITHUB_REPOSITORY_URL
+[git clone https://github.com/sakiburdev/KrishiHaat-Frontend.git]
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd krishihaat-client
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
-Create a `.env.local` file in the project root and configure the required environment variables.
+Create a `.env.local` file in the project root:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_API_URL=https://krishihaat-backend-sigma.vercel.app
 ```
 
-For production, use your deployed backend URL.
-
-### 5. Run the development server
+### 5. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 📜 Available Scripts
+## 🚀 Available Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start development server |
+| `npm run dev` | Start the development server |
 | `npm run build` | Build the production application |
-| `npm run start` | Start production server |
+| `npm run start` | Start the production server |
 | `npm run lint` | Run ESLint |
 
-## ☁️ Deployment
+## 💳 Payment Integration
+
+KrishiHaat uses **Stripe** for secure online payments.
+
+Buyers can pay for their harvest pre-orders and access their payment history and downloadable PDF invoices.
+
+
+## 🤖 AI Integration
+
+The frontend provides an AI assistant interface that communicates with the project's backend API.
+
+Google Gemini is used on the server side. The Gemini API key is never exposed in the frontend.
+
+## 🌐 Deployment
 
 The frontend is deployed on **Vercel**.
-
-**Production URL:** https://krishihaat-frontend-rosy.vercel.app
-
-## 🔗 Related Repository
-
-**Backend Repository:** YOUR_SERVER_GITHUB_REPOSITORY_URL
-
----
-
-**KrishiHaat – Connecting Farmers and Buyers for a Better Agricultural Marketplace.**
