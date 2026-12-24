@@ -8,28 +8,6 @@ KrishiHaat is a farm-to-home harvest pre-order platform for Bangladesh. Verified
 
 This repository is the **web client**. The REST API lives in the server repository.
 
-## Live links
-
-| What | Link |
-|---|---|
-| Live website | Pending first Vercel deployment (update this table after deploying) |
-| Server API | Pending first Vercel deployment (update this table after deploying) |
-| Client repository | https://github.com/sakiburdev/KrishiHaat-Frontend |
-| Server repository | https://github.com/sakiburdev/KrishiHaat-Backend |
-
-## Test accounts
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@krishihaat.com | Admin@123 |
-| Operator (verified) | operator1@krishihaat.com | Operator@123 |
-| Operator (verified) | operator2@krishihaat.com | Operator@123 |
-| Operator (waiting for verification) | operator3@krishihaat.com | Operator@123 |
-| User (buyer) | user@krishihaat.com | User@123 |
-| User (buyer) | buyer2@krishihaat.com | User@123 |
-| User (buyer, has an unreviewed delivered order) | buyer3@krishihaat.com | User@123 |
-
-**The local demo configuration uses Stripe test mode.** Use the card `4242 4242 4242 4242`, any future expiry date and any CVC.
 
 ## Key features
 
