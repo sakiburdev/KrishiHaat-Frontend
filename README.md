@@ -147,7 +147,7 @@ The main goal is to create a transparent and convenient connection between farme
 ### 1. Clone the Repository
 
 ```bash
-[git clone https://github.com/sakiburdev/KrishiHaat-Frontend.git]
+git clone https://github.com/sakiburdev/KrishiHaat-Frontend.git
 ```
 
 ### 2. Navigate to the Project Directory
